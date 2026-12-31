@@ -35,6 +35,22 @@ win:
   artifactName: "Luna-Music-Setup-${version}.${ext}"
   requestedExecutionLevel: asInvoker
 
+# ── Linux ───────────────────────────────────────────────────────────────────
+linux:
+  target:
+    - target: AppImage
+      arch:
+        - x64
+    - target: deb
+      arch:
+        - x64
+  icon: assets/icons/icon.png
+  category: AudioVideo
+  syncDesktopName: true
+  synopsis: YouTube Music, Reimagined for Desktop
+  maintainer: Luna Music <noreply@users.noreply.github.com>
+  artifactName: "Luna-Music-${version}-${arch}.${ext}"
+
 # ── NSIS Installer ──────────────────────────────────────────────────────────
 nsis:
   oneClick: false
@@ -68,3 +84,5 @@ extraResources:
     to: icons/tray.ico
   - from: assets/icons/tray.png
     to: icons/tray.png
+  - from: assets/icons/icon.png
+    to: icons/icon.png

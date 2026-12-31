@@ -120,6 +120,12 @@ export interface CookieImportResult {
 
 export async function importChromeCookies(): Promise<CookieImportResult> {
   const result: CookieImportResult = { success: false, imported: 0, skipped: 0, message: '' }
+
+  if (process.platform !== 'win32') {
+    result.message = 'Chrome cookie import is only available on Windows. Please use "Sign in" instead.'
+    return result
+  }
+
   const paths = chromePaths()
 
   if (!existsSync(paths.cookies)) {

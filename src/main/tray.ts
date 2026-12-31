@@ -313,10 +313,11 @@ export function initTray(
   windowRef = win
   onCommand = commandCb
 
-  // Production: use bundled tray.ico; dev: fallback to generated RGBA icon
+  // Production: use bundled tray.ico (Windows) / tray.png (Linux); dev: fallback to generated RGBA icon
   let icon: NativeImage
   if (app.isPackaged) {
-    const icoPath = join(process.resourcesPath, 'icons', 'tray.ico')
+    const iconFile = process.platform === 'win32' ? 'tray.ico' : 'tray.png'
+    const icoPath = join(process.resourcesPath, 'icons', iconFile)
     if (existsSync(icoPath)) {
       icon = nativeImage.createFromPath(icoPath)
     } else {

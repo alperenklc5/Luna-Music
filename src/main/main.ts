@@ -288,6 +288,14 @@ async function loadInitialData(): Promise<void> {
 
 // ─── Pencere Oluşturma ────────────────────────────────────────────────────────
 
+/** Linux .ico desteklemez; paketli sürümde ikon resources/icons altındadır. */
+function getWindowIconPath(): string {
+  if (process.platform === 'win32') return join(__dirname, '../../assets/icons/icon.ico')
+  return app.isPackaged
+    ? join(process.resourcesPath, 'icons', 'icon.png')
+    : join(__dirname, '../../assets/icons/icon.png')
+}
+
 function createWindow(): void {
   console.log('[Luna] createWindow() başlatılıyor...')
   nativeTheme.themeSource = 'dark'
@@ -301,9 +309,11 @@ function createWindow(): void {
     minWidth: 900,
     minHeight: 600,
     titleBarStyle: 'hidden',
+    // Linux'ta titleBarStyle her masaüstünde uygulanmaz — çift başlık çubuğunu önle
+    ...(process.platform === 'linux' ? { frame: false } : {}),
     backgroundColor: '#0B0B10',
     show: false,
-    icon: join(__dirname, '../../assets/icons/icon.ico'),
+    icon: getWindowIconPath(),
     webPreferences: {
       preload: join(__dirname, '../preload/index.js'),
       contextIsolation: true,

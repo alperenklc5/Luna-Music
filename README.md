@@ -23,11 +23,27 @@ npm run build
 npm run dist
 ```
 
+## Linux
+
+```bash
+git clone https://github.com/alperenklc5/luna-music.git
+cd luna-music
+npm install
+npm run dev              # doğrudan çalıştır
+npm run package:linux    # release/ içine AppImage + .deb üretir
+```
+
+- AppImage: `chmod +x release/Luna-Music-*.AppImage` ve çalıştır (FUSE hatası verirse `--appimage-extract-and-run` ekle).
+- Debian/Ubuntu/Mint: `sudo apt install ./release/Luna-Music-*.deb`
+- Chrome'dan cookie içe aktarma yalnızca Windows'ta çalışır; Linux'ta "Sign in" kullanın.
+- Wayland'de global kısayollar (medya tuşları, Ctrl+M) ve mini player'ın konumu/üstte kalması kısıtlı olabilir.
+- GNOME'da tepsi ikonu için AppIndicator eklentisi gerekir.
+
 ## Gereksinimler
 
 - Node.js 18+
 - npm 9+
-- Windows 10/11 (öncelikli platform)
+- Windows 10/11 veya Linux (x64)
 
 ## Proje Yapısı
 
