@@ -46,10 +46,25 @@ linux:
         - x64
   icon: assets/icons/icon.png
   category: AudioVideo
-  syncDesktopName: true
   synopsis: YouTube Music, Reimagined for Desktop
+  syncDesktopName: true
   maintainer: Luna Music <noreply@users.noreply.github.com>
   artifactName: "Luna-Music-${version}-${arch}.${ext}"
+
+# ── Arch / CachyOS (npm run package:arch) ───────────────────────────────────
+# Varsayılan bağımlılık listesi eski paket adları içeriyor (ör. http-parser).
+# Electron kendi ffmpeg'ini taşıdığı için yalnızca sistem kütüphaneleri gerekir.
+pacman:
+  depends:
+    - gtk3
+    - nss
+    - alsa-lib
+    - libnotify
+    - libxss
+    - libxtst
+    - at-spi2-core
+    - libsecret
+    - xdg-utils
 
 # ── NSIS Installer ──────────────────────────────────────────────────────────
 nsis:

@@ -21,6 +21,7 @@
     "package:portable": "electron-vite build && electron-builder --win portable",
     "package:nsis": "electron-vite build && electron-builder --win nsis",
     "package:linux": "electron-vite build && electron-builder --linux",
+    "package:arch": "electron-vite build && electron-builder --linux pacman",
     "postinstall": "electron-builder install-app-deps",
     "generate-icons": "node scripts/generate-icons.mjs"
   },

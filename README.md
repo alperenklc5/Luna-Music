@@ -34,6 +34,7 @@ npm run package:linux    # release/ içine AppImage + .deb üretir
 ```
 
 - AppImage: `chmod +x release/Luna-Music-*.AppImage` ve çalıştır (FUSE hatası verirse `--appimage-extract-and-run` ekle).
+- Arch/CachyOS/Manjaro: `npm run package:arch`, ardından `sudo pacman -U release/Luna-Music-*.pacman`
 - Debian/Ubuntu/Mint: `sudo apt install ./release/Luna-Music-*.deb`
 - Chrome'dan cookie içe aktarma yalnızca Windows'ta çalışır; Linux'ta "Sign in" kullanın.
 - Wayland'de global kısayollar (medya tuşları, Ctrl+M) ve mini player'ın konumu/üstte kalması kısıtlı olabilir.
