@@ -1,0 +1,255 @@
+/* ─── TitleBar — 44px — Moonlit Design System ──────────────────────────────── */
+
+.titlebar {
+  position: relative;
+  height: var(--luna-titlebar-height);
+  min-height: var(--luna-titlebar-height);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  background: var(--luna-bg-elevated);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-bottom: 1px solid var(--luna-border-subtle);
+  -webkit-app-region: drag;
+  user-select: none;
+  flex-shrink: 0;
+  z-index: 100;
+}
+
+/* ── Left: Logo + Nav ────────────────────────────────────────────────────── */
+
+.titlebar__left {
+  display: flex;
+  align-items: center;
+  padding-left: var(--luna-space-4);
+  gap: var(--luna-space-1);
+  flex-shrink: 0;
+  -webkit-app-region: drag;
+}
+
+/* Brand button — logo + wordmark, toggles sidebar */
+.titlebar__brand {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 4px 6px;
+  border-radius: var(--luna-radius-sm);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+  transition:
+    background var(--luna-duration-fast) var(--luna-ease-standard),
+    opacity var(--luna-duration-fast) var(--luna-ease-standard);
+}
+
+.titlebar__brand:hover {
+  background: var(--luna-bg-hover);
+}
+
+.titlebar__brand:active {
+  opacity: 0.8;
+}
+
+.titlebar__logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 6px var(--luna-accent-glow));
+}
+
+.titlebar__wordmark {
+  font-family: var(--luna-font-display);
+  font-size: var(--luna-text-md-size);
+  font-weight: 500;
+  color: var(--luna-text-primary);
+  white-space: nowrap;
+  line-height: 1;
+  padding-left: var(--luna-space-1);
+}
+
+.titlebar__divider {
+  width: 1px;
+  height: 12px;
+  background: var(--luna-border-default);
+  margin: 0 var(--luna-space-3);
+  flex-shrink: 0;
+}
+
+.titlebar__nav-btn {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--luna-radius-sm);
+  color: var(--luna-text-secondary);
+  transition:
+    background var(--luna-duration-fast) var(--luna-ease-standard),
+    color var(--luna-duration-fast) var(--luna-ease-standard);
+  -webkit-app-region: no-drag;
+}
+
+.titlebar__nav-btn:hover:not(:disabled) {
+  background: var(--luna-bg-hover);
+  color: var(--luna-text-primary);
+}
+
+.titlebar__nav-btn:active:not(:disabled) {
+  background: var(--luna-bg-active);
+}
+
+.titlebar__nav-btn:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+/* ── Center: Search ──────────────────────────────────────────────────────── */
+
+.titlebar__center {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--luna-space-4);
+  -webkit-app-region: drag;
+  min-width: 0;
+}
+
+.titlebar__search {
+  width: 100%;
+  max-width: 500px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  -webkit-app-region: no-drag;
+}
+
+.titlebar__search-icon {
+  position: absolute;
+  left: 10px;
+  color: var(--luna-text-tertiary);
+  pointer-events: none;
+  z-index: 1;
+  transition: color var(--luna-duration-fast) var(--luna-ease-standard);
+}
+
+.titlebar__search--focused .titlebar__search-icon {
+  color: var(--luna-accent);
+}
+
+.titlebar__search-input {
+  width: 100%;
+  height: 32px;
+  padding: 0 40px 0 34px;
+  background: var(--luna-bg-surface);
+  border: 1px solid var(--luna-border-subtle);
+  border-radius: var(--luna-radius-md);
+  font-size: var(--luna-text-sm-size);
+  color: var(--luna-text-primary);
+  caret-color: var(--luna-accent);
+  transition:
+    border-color var(--luna-duration-fast) var(--luna-ease-standard),
+    box-shadow var(--luna-duration-fast) var(--luna-ease-standard),
+    background var(--luna-duration-fast) var(--luna-ease-standard);
+}
+
+.titlebar__search-input::placeholder {
+  color: var(--luna-text-tertiary);
+}
+
+.titlebar__search-input:hover:not(:focus) {
+  border-color: var(--luna-border-default);
+  background: var(--luna-bg-hover);
+}
+
+.titlebar__search-input:focus {
+  border-color: var(--luna-accent);
+  box-shadow: 0 0 0 3px var(--luna-accent-subtle);
+}
+
+.titlebar__search-shortcut {
+  position: absolute;
+  right: 10px;
+  font-family: var(--luna-font-mono);
+  font-size: 10px;
+  color: var(--luna-text-disabled);
+  background: var(--luna-bg-hover);
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--luna-border-subtle);
+  pointer-events: none;
+  line-height: 1;
+}
+
+/* ── Right: Mini Player + Window Controls ────────────────────────────────── */
+
+.titlebar__right {
+  display: flex;
+  align-items: center;
+  padding-right: 0;
+  flex-shrink: 0;
+  -webkit-app-region: no-drag;
+}
+
+.titlebar__icon-btn {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--luna-radius-sm);
+  color: var(--luna-text-secondary);
+  margin-right: var(--luna-space-2);
+  transition:
+    background var(--luna-duration-fast) var(--luna-ease-standard),
+    color var(--luna-duration-fast) var(--luna-ease-standard);
+  -webkit-app-region: no-drag;
+}
+
+.titlebar__icon-btn:hover {
+  background: var(--luna-accent-subtle);
+  color: var(--luna-accent-hover);
+}
+
+.titlebar__icon-btn--active {
+  color: var(--luna-accent);
+  background: var(--luna-accent-subtle);
+}
+
+.titlebar__controls {
+  display: flex;
+  align-items: center;
+  -webkit-app-region: no-drag;
+}
+
+.titlebar__win-btn {
+  width: 44px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--luna-text-secondary);
+  transition:
+    background var(--luna-duration-fast) var(--luna-ease-standard),
+    color var(--luna-duration-fast) var(--luna-ease-standard);
+}
+
+.titlebar__win-btn:hover {
+  background: var(--luna-bg-hover);
+  color: var(--luna-text-primary);
+}
+
+.titlebar__win-btn--close:hover {
+  background: #E81123;
+  color: #ffffff;
+}
+
+.titlebar__win-btn--close:active {
+  background: #C50F1F;
+  color: #ffffff;
+}

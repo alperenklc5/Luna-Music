@@ -1,0 +1,181 @@
+/* ─── Luna Music — Global Styles ─────────────────────────────────────────────
+ * tokens.css'den Moonlit design system yüklenir.
+ * Bu dosya yalnızca uygulama düzeni kurallarını içerir.
+ * ──────────────────────────────────────────────────────────────────────────── */
+
+@import './tokens.css';
+
+/* ── App Layout ──────────────────────────────────────────────────────────── */
+
+.luna-app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  background: var(--luna-bg-base);
+}
+
+.luna-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ── Content Area Wrapper ────────────────────────────────────────────────── */
+/* Wraps main content + side panels. Houses the ambient gradient layer. */
+
+.luna-content-area {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* ── Ambient Gradient — Album Art Driven ─────────────────────────────────── */
+/* Covers the full content area behind everything.                           */
+/* Background value set inline by React from the useDynamicColor palette.    */
+/* 1200ms crossfade on track change — the gradient breathes with the music.  */
+
+.luna-ambient-gradient {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  filter: blur(80px);
+  opacity: 0.6;
+  pointer-events: none;
+  transition:
+    opacity 1200ms var(--luna-ease-standard),
+    background 1200ms var(--luna-ease-standard);
+  will-change: background, opacity;
+}
+
+/* Ambient gradient is more vivid while music is playing */
+.luna-app--playing .luna-ambient-gradient {
+  opacity: 0.7;
+}
+
+/* ── Global Focus-Visible ───────────────────────────────────────────────── */
+
+*:focus-visible {
+  outline: 2px solid rgba(123, 104, 238, 0.6);
+  outline-offset: 2px;
+}
+
+/* ── Dialog Overlay & Dialog ───────────────────────────────────────────── */
+
+.luna-dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  animation: luna-dialog-fade-in 150ms ease-out;
+}
+
+@keyframes luna-dialog-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.luna-dialog {
+  background: var(--luna-bg-elevated);
+  border: 1px solid var(--luna-border-subtle);
+  border-radius: var(--luna-radius-lg);
+  padding: var(--luna-space-6);
+  min-width: 340px;
+  max-width: 420px;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.4);
+  animation: luna-dialog-scale-in 150ms ease-out;
+}
+
+@keyframes luna-dialog-scale-in {
+  from { transform: scale(0.95); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+.luna-dialog__title {
+  font-size: var(--luna-text-lg-size);
+  font-weight: 600;
+  color: var(--luna-text-primary);
+  margin: 0 0 var(--luna-space-4);
+}
+
+.luna-dialog__text {
+  font-size: var(--luna-text-base-size);
+  color: var(--luna-text-secondary);
+  line-height: 1.5;
+  margin: 0 0 var(--luna-space-5);
+}
+
+.luna-dialog__input {
+  width: 100%;
+  padding: var(--luna-space-2) var(--luna-space-3);
+  font-size: var(--luna-text-base-size);
+  font-family: inherit;
+  color: var(--luna-text-primary);
+  background: var(--luna-bg-surface);
+  border: 1px solid var(--luna-border-subtle);
+  border-radius: var(--luna-radius-md);
+  outline: none;
+  margin-bottom: var(--luna-space-5);
+  transition: border-color 150ms ease;
+}
+
+.luna-dialog__input:focus {
+  border-color: var(--luna-accent);
+}
+
+.luna-dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--luna-space-2);
+}
+
+.luna-dialog__btn {
+  padding: var(--luna-space-2) var(--luna-space-4);
+  font-size: var(--luna-text-sm-size);
+  font-weight: 500;
+  font-family: inherit;
+  border-radius: var(--luna-radius-md);
+  cursor: pointer;
+  border: none;
+  transition: background 150ms ease, opacity 150ms ease;
+}
+
+.luna-dialog__btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.luna-dialog__btn--secondary {
+  background: var(--luna-bg-surface);
+  color: var(--luna-text-secondary);
+}
+
+.luna-dialog__btn--secondary:hover:not(:disabled) {
+  background: var(--luna-bg-hover);
+}
+
+.luna-dialog__btn--primary {
+  background: var(--luna-accent);
+  color: #fff;
+}
+
+.luna-dialog__btn--primary:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.luna-dialog__btn--danger {
+  background: #e53935;
+  color: #fff;
+}
+
+.luna-dialog__btn--danger:hover:not(:disabled) {
+  background: #c62828;
+}

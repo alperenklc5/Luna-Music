@@ -1,0 +1,334 @@
+/* ─── Luna Music — Mini Player (350×80px) ────────────────────────────────────
+ * transparent BrowserWindow → backdrop-filter glassmorphism
+ * hover: kontroller belirginleşir, albüm kapağı hafifçe büyür
+ * progress bar: 14px hit area, 3px → 5px görsel, seek desteği
+ * album art: tıklanınca ana pencereye dön (overlay ipucu)
+ * ─────────────────────────────────────────────────────────────────────────── */
+
+/* ── Reset & Root ─────────────────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --accent: #7B68EE;
+  --accent-glow: rgba(123, 104, 238, 0.4);
+  --text-primary: rgba(255, 255, 255, 0.92);
+  --text-secondary: rgba(255, 255, 255, 0.52);
+  --btn-color: rgba(255, 255, 255, 0.72);
+  --btn-hover: rgba(255, 255, 255, 0.95);
+  --bg-surface: rgba(14, 14, 16, 0.86);
+  --border: rgba(255, 255, 255, 0.07);
+  --border-radius: 12px;
+}
+
+/* ── Şeffaf pencere gövdesi ──────────────────────────────────────────────── */
+
+html,
+body {
+  width: 350px;
+  height: 80px;
+  overflow: hidden;
+  background: transparent;     /* BrowserWindow transparent: true ile çalışır */
+  -webkit-font-smoothing: antialiased;
+  font-family: -apple-system, 'Segoe UI', system-ui, sans-serif;
+  user-select: none;
+}
+
+/* ── Yardımcı ────────────────────────────────────────────────────────────── */
+
+.hidden {
+  display: none !important;
+}
+
+/* ── Ana konteyner ───────────────────────────────────────────────────────── */
+
+#player {
+  position: relative;
+  width: 350px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 10px 16px 12px; /* alt padding: progress bar için extra */
+
+  /* Glassmorphism */
+  background: var(--bg-surface);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--border);
+  border-radius: var(--border-radius);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+
+  /* Tüm alan sürüklenebilir — butonlar ve progress bar hariç */
+  -webkit-app-region: drag;
+
+  cursor: default;
+}
+
+/* ── Albüm kapağı ─────────────────────────────────────────────────────────── */
+
+.art-wrap {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  -webkit-app-region: no-drag;
+
+  /* Tıklanabilir görünüm */
+  cursor: pointer;
+
+  /* Hover scale için base */
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+#player:hover .art-wrap {
+  transform: scale(1.05);
+}
+
+.album-art {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+  transition: filter 0.2s ease;
+}
+
+/* Hover'da kapak hafifçe karardı — overlay için zemin */
+.art-wrap:hover .album-art {
+  filter: brightness(0.6);
+}
+
+.art-placeholder {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(123, 104, 238, 0.08);
+  border-radius: 8px;
+  border: 1px solid rgba(123, 104, 238, 0.15);
+  transition: background 0.2s ease;
+}
+
+.art-wrap:hover .art-placeholder {
+  background: rgba(123, 104, 238, 0.18);
+}
+
+/* Overlay: hover'da "geri dön" oku */
+.art-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+  pointer-events: none;  /* Tıklama .art-wrap'e gider */
+}
+
+.art-wrap:hover .art-overlay {
+  opacity: 1;
+}
+
+/* ── Şarkı bilgisi ───────────────────────────────────────────────────────── */
+
+.track-info {
+  flex: 1;
+  min-width: 0; /* text overflow için kritik */
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.track-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.2;
+}
+
+.track-artist {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.2;
+}
+
+/* ── Kontrol butonları ───────────────────────────────────────────────────── */
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+
+  /* Hover yokken soluk — hover'da belirgin */
+  opacity: 0.5;
+  transition: opacity 0.2s ease;
+
+  /* Butonlar sürüklenemez */
+  -webkit-app-region: no-drag;
+}
+
+#player:hover .controls {
+  opacity: 1;
+}
+
+.ctrl-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  color: var(--btn-color);
+  border-radius: 6px;
+
+  transition:
+    color 0.12s ease,
+    background 0.12s ease,
+    transform 0.1s ease;
+
+  -webkit-app-region: no-drag;
+}
+
+/* Önceki / Sonraki */
+.ctrl-btn:not(.ctrl-btn--play):not(.ctrl-btn--close) {
+  width: 28px;
+  height: 28px;
+}
+
+/* Oynat / Duraklat */
+.ctrl-btn--play {
+  width: 32px;
+  height: 32px;
+  color: var(--text-primary);
+}
+
+/* Kapat */
+.ctrl-btn--close {
+  width: 24px;
+  height: 24px;
+  margin-left: 2px;
+  color: var(--text-secondary);
+}
+
+.ctrl-btn:hover {
+  color: var(--btn-hover);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.ctrl-btn--play:hover {
+  background: rgba(123, 104, 238, 0.18);
+  color: #fff;
+}
+
+.ctrl-btn--close:hover {
+  color: rgba(255, 100, 100, 0.9);
+  background: rgba(255, 60, 60, 0.1);
+}
+
+.ctrl-btn:active {
+  transform: scale(0.88);
+}
+
+/* ── İlerleme çubuğu (seekable) ──────────────────────────────────────────── */
+/*
+ * Hit alanı: 14px (tıklama + sürükleme için yeterli)
+ * Görsel çizgi: ::before pseudo-element ile alttaki 3px
+ * Hover / seek sırasında: 3px → 5px animasyonlu genişleme
+ * Sürüklenince: data-seeking attribute eklenir (CSS selector için)
+ */
+
+.progress-track {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 14px;                    /* Hit alanı */
+  cursor: pointer;
+  -webkit-app-region: no-drag;    /* Sürükleme değil, seek */
+}
+
+/* Görsel arka plan çizgisi — alttaki 3px */
+.progress-track::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 0 0 var(--border-radius) var(--border-radius);
+  pointer-events: none;
+  transition: height 0.15s ease;
+}
+
+/* Hover veya seek sırasında arka plan genişler */
+.progress-track:hover::before,
+.progress-track[data-seeking]::before {
+  height: 5px;
+}
+
+/* Dolgu çubuğu */
+.progress-fill {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), rgba(123, 104, 238, 0.7));
+  border-radius: 0 0 0 var(--border-radius);
+  pointer-events: none;
+
+  /* Tick timer 1s'de bir günceller — smooth görünmesi için 0.9s linear */
+  transition: width 0.9s linear, height 0.15s ease;
+}
+
+/* Hover veya seek: fill de genişler */
+.progress-track:hover .progress-fill,
+.progress-track[data-seeking] .progress-fill {
+  height: 5px;
+}
+
+/* Seek edildiğinde veya ilk yükleme: width anında geç, height animasyonlu kalsın */
+.progress-fill.no-transition {
+  transition: height 0.15s ease;  /* width'i dondur, height hâlâ animasyonlu */
+}
+
+/* ── Focus erişilebilirlik ───────────────────────────────────────────────── */
+
+.ctrl-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.art-wrap:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.progress-track:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

@@ -1,0 +1,397 @@
+/* ─── Sidebar — 240px — Moonlit Design System ─────────────────────────────── */
+
+.sidebar {
+  width: var(--luna-sidebar-width);
+  min-width: var(--luna-sidebar-width);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--luna-bg-elevated);
+  border-right: 1px solid var(--luna-border-subtle);
+  padding: var(--luna-space-5) var(--luna-space-4);
+  flex-shrink: 0;
+  overflow: hidden;
+  transition:
+    width 250ms cubic-bezier(0.23, 1, 0.32, 1),
+    min-width 250ms cubic-bezier(0.23, 1, 0.32, 1),
+    padding 250ms cubic-bezier(0.23, 1, 0.32, 1),
+    border-color 250ms ease-out,
+    opacity 200ms ease-out;
+}
+
+.sidebar--collapsed {
+  width: 0;
+  min-width: 0;
+  padding-left: 0;
+  padding-right: 0;
+  border-right-color: transparent;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ── Primary Navigation ──────────────────────────────────────────────────── */
+
+.sidebar__nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--luna-space-1);
+}
+
+.sidebar__nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--luna-space-3);
+  height: 44px;
+  padding: 0 var(--luna-space-3);
+  border-radius: var(--luna-radius-md);
+  color: var(--luna-text-secondary);
+  font-family: var(--luna-font-body);
+  font-size: var(--luna-text-base-size);
+  font-weight: 500;
+  transition:
+    background var(--luna-duration-fast) var(--luna-ease-standard),
+    color var(--luna-duration-fast) var(--luna-ease-standard);
+}
+
+.sidebar__nav-item:hover {
+  background: var(--luna-bg-hover);
+  color: var(--luna-text-primary);
+}
+
+.sidebar__nav-item--active {
+  background: var(--luna-accent-subtle);
+  color: var(--luna-accent);
+}
+
+.sidebar__nav-item--active:hover {
+  background: var(--luna-accent-subtle);
+  color: var(--luna-accent);
+}
+
+/* Accent bar on active — spring animation */
+@keyframes sidebar-bar-in {
+  from { height: 0; opacity: 0; }
+  to   { height: 20px; opacity: 1; }
+}
+
+.sidebar__active-bar {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 20px;
+  background: var(--luna-accent);
+  border-radius: 0 var(--luna-radius-full) var(--luna-radius-full) 0;
+  animation: sidebar-bar-in 300ms var(--luna-ease-spring-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar__active-bar {
+    animation: none;
+  }
+}
+
+.sidebar__nav-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Section Header ──────────────────────────────────────────────────────── */
+
+.sidebar__section-header {
+  font-family: var(--luna-font-body);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--luna-text-tertiary);
+  margin-top: var(--luna-space-8);
+  margin-bottom: var(--luna-space-2);
+  padding-left: var(--luna-space-3);
+}
+
+/* ── Playlists ───────────────────────────────────────────────────────────── */
+
+.sidebar__playlists {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-height: 0;
+}
+
+.sidebar__playlist-item {
+  display: flex;
+  align-items: center;
+  gap: var(--luna-space-2);
+  height: 36px;
+  padding: 0 var(--luna-space-3);
+  border-radius: var(--luna-radius-sm);
+  color: var(--luna-text-secondary);
+  font-size: var(--luna-text-base-size);
+  font-weight: 400;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex-shrink: 0;
+  transition:
+    color var(--luna-duration-fast) var(--luna-ease-standard),
+    background var(--luna-duration-fast) var(--luna-ease-standard);
+}
+
+.sidebar__playlist-item:hover {
+  color: var(--luna-text-primary);
+  background: var(--luna-bg-hover);
+}
+
+.sidebar__playlist-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.sidebar__playlist-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--luna-text-tertiary);
+  flex-shrink: 0;
+  margin: 0 7px;
+}
+
+/* Favorites playlist — heart icon */
+.sidebar__playlist-heart {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--luna-error);
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.sidebar__playlist-item--fav .sidebar__playlist-name {
+  font-weight: 500;
+}
+
+.sidebar__playlist-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar__empty {
+  color: var(--luna-text-disabled);
+  font-size: var(--luna-text-sm-size);
+  padding: var(--luna-space-3);
+}
+
+/* ── Bottom: User + Settings ─────────────────────────────────────────────── */
+
+.sidebar__bottom {
+  flex-shrink: 0;
+  padding-top: var(--luna-space-3);
+  border-top: 1px solid var(--luna-border-subtle);
+  margin-top: var(--luna-space-3);
+}
+
+/* ── Profile Chip (signed-in state) ──────────────────────────────────────── */
+
+.profile-chip {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--luna-space-2);
+}
+
+.profile-chip__main {
+  display: flex;
+  align-items: center;
+  gap: var(--luna-space-2);
+  flex: 1;
+  min-width: 0;
+  height: 56px;
+  padding: 0 var(--luna-space-3);
+  border-radius: var(--luna-radius-md);
+  background: var(--luna-bg-surface);
+  transition:
+    background var(--luna-duration-fast) var(--luna-ease-standard);
+}
+
+.profile-chip__main:hover {
+  background: var(--luna-bg-hover);
+}
+
+.profile-chip__avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.profile-chip__avatar-fallback {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--luna-accent);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.profile-chip__info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.profile-chip__name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--luna-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.3;
+}
+
+.profile-chip__sub {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--luna-text-tertiary);
+  line-height: 1.3;
+}
+
+.profile-chip__sign-out {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--luna-radius-sm);
+  color: var(--luna-text-tertiary);
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: color var(--luna-duration-fast) var(--luna-ease-standard),
+              background var(--luna-duration-fast) var(--luna-ease-standard);
+}
+
+.profile-chip__sign-out:hover {
+  color: var(--luna-text-secondary);
+  background: var(--luna-bg-hover);
+}
+
+/* Active state when on profile page */
+.profile-chip--active .profile-chip__main {
+  background: rgba(123, 104, 238, 0.1);
+}
+
+.profile-chip--active .profile-chip__name {
+  color: var(--luna-accent);
+}
+
+
+/* ── Auth Area (signed-out state) ────────────────────────────────────────── */
+
+.sidebar__auth-area {
+  display: flex;
+  flex-direction: column;
+  gap: var(--luna-space-2);
+}
+
+.sidebar__sign-in-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--luna-space-2);
+  width: 100%;
+  height: 40px;
+  padding: 0 var(--luna-space-4);
+  border-radius: var(--luna-radius-md);
+  background: var(--luna-accent);
+  color: #fff;
+  font-family: var(--luna-font-body);
+  font-size: var(--luna-text-sm-size);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition:
+    background var(--luna-duration-fast) var(--luna-ease-standard),
+    transform var(--luna-duration-fast) var(--luna-ease-spring);
+}
+
+.sidebar__sign-in-btn:hover {
+  background: var(--luna-accent-hover);
+}
+
+.sidebar__sign-in-btn:active {
+  transform: scale(0.97);
+}
+
+.sidebar__login-hint {
+  font-size: var(--luna-text-xs-size);
+  line-height: var(--luna-text-xs-lh);
+  color: var(--luna-text-tertiary);
+  padding: var(--luna-space-1) var(--luna-space-2);
+}
+
+.sidebar__refresh-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--luna-space-2);
+  width: 100%;
+  height: 36px;
+  padding: 0 var(--luna-space-4);
+  border-radius: var(--luna-radius-md);
+  background: var(--luna-bg-surface);
+  color: var(--luna-text-secondary);
+  font-family: var(--luna-font-body);
+  font-size: var(--luna-text-sm-size);
+  font-weight: 500;
+  border: 1px solid var(--luna-border-default);
+  transition:
+    background var(--luna-duration-fast) var(--luna-ease-standard),
+    color var(--luna-duration-fast) var(--luna-ease-standard),
+    border-color var(--luna-duration-fast) var(--luna-ease-standard),
+    transform var(--luna-duration-fast) var(--luna-ease-spring);
+}
+
+.sidebar__refresh-btn:hover {
+  background: var(--luna-bg-hover);
+  color: var(--luna-text-primary);
+  border-color: var(--luna-border-strong);
+}
+
+.sidebar__refresh-btn:active {
+  transform: scale(0.97);
+}
+
+.sidebar__refresh-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.sidebar__refresh-btn--spinning svg {
+  animation: sidebar-spin 1s linear infinite;
+}
+
+@keyframes sidebar-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}

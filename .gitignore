@@ -1,0 +1,59 @@
+# ── Build Çıktıları ────────────────────────────────────────────────────────
+out/
+dist/
+release/
+*.crx
+
+# ── Node.js ────────────────────────────────────────────────────────────────
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store/
+
+# ── Electron ───────────────────────────────────────────────────────────────
+# electron-builder cache
+.cache/
+.electron/
+
+# ── TypeScript ─────────────────────────────────────────────────────────────
+*.tsbuildinfo
+
+# ── Editor ────────────────────────────────────────────────────────────────
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.swp
+*.swo
+*~
+
+# ── OS ────────────────────────────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V8
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# ── Ortam ─────────────────────────────────────────────────────────────────
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# ── Test ──────────────────────────────────────────────────────────────────
+coverage/
+
+# ── Geçici ────────────────────────────────────────────────────────────────
+*.tmp
+*.temp
+*.log
+
+# ── Kişisel ───────────────────────────────────────────────────────────────
+.claude/settings.local.json
+docs/**/Ekran görüntüsü*.png

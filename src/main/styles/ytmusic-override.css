@@ -1,0 +1,1172 @@
+/* ─── Luna Music — YouTube Music BrowserView Override CSS ─────────────────────
+ * Tasarım: "Moonlit Premium" — Cider sıcaklığı + Apple Music akışkanlığı
+ * Injection: main.ts injectYTMStyles() → webContents.insertCSS()
+ * Tetikleyici: did-finish-load + did-navigate-in-page
+ *
+ * Selector'lar kırılabilir (YTM DOM değişebilir).
+ * Her bölümün başında neyi hedeflediği belirtilmiştir.
+ * ──────────────────────────────────────────────────────────────────────────── */
+
+/* ── 1. Luna Design Tokens ───────────────────────────────────────────────────
+ * CSS custom property'leri YTM'nin kendi shadow DOM'una da yayılsın diye
+ * hem :root hem de ytmusic-app üzerine yazıyoruz.
+ * ─────────────────────────────────────────────────────────────────────────── */
+
+:root,
+ytmusic-app {
+  /* Zemin renkleri */
+  --luna-bg:               #0A0A0F;
+  --luna-surface:          #12121A;
+  --luna-surface-elevated: #1A1A25;
+  --luna-border:           rgba(255, 255, 255, 0.07);
+
+  /* Metin */
+  --luna-text-primary:     #E8E8F0;
+  --luna-text-secondary:   #8888A0;
+  --luna-text-disabled:    #55556A;
+
+  /* Accent */
+  --luna-accent:           #7B68EE;
+  --luna-accent-hover:     #9580FF;
+  --luna-accent-glow:      rgba(123, 104, 238, 0.15);
+  --luna-accent-border:    rgba(123, 104, 238, 0.35);
+
+  /* Motion */
+  --luna-ease-out:   cubic-bezier(0.16, 1, 0.3, 1);
+  --luna-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --luna-dur-fast:   100ms;
+  --luna-dur-normal: 180ms;
+  --luna-dur-slow:   280ms;
+}
+
+/* ── 2. YTM CSS Variable Override ─────────────────────────────────────────────
+ * YouTube Music kendi custom property'lerini kullanır.
+ * Bu değerler override edilerek tüm YTM component'larının temayı alması sağlanır.
+ * ─────────────────────────────────────────────────────────────────────────── */
+
+ytmusic-app {
+  --yt-spec-base-background:                 #0A0A0F !important;
+  --yt-spec-raised-background:               #12121A !important;
+  --yt-spec-menu-background:                 #1A1A25 !important;
+  --yt-spec-inverted-background:             #E8E8F0 !important;
+  --yt-spec-general-background-a:            #0A0A0F !important;
+  --yt-spec-general-background-b:            #12121A !important;
+  --yt-spec-general-background-c:            #1A1A25 !important;
+  --yt-spec-10-percent-layer:                rgba(255, 255, 255, 0.05) !important;
+  --yt-spec-15-percent-layer:                rgba(255, 255, 255, 0.07) !important;
+  --yt-spec-20-percent-layer:                rgba(255, 255, 255, 0.08) !important;
+  --yt-spec-additive-background:             rgba(255, 255, 255, 0.06) !important;
+  --yt-spec-badge-chip-background:           rgba(123, 104, 238, 0.18) !important;
+  --yt-spec-brand-background-primary:        #7B68EE !important;
+  --yt-spec-brand-background-solid:          #7B68EE !important;
+  --yt-spec-brand-button-background:         #7B68EE !important;
+  --yt-spec-call-to-action:                  #9580FF !important;
+
+  /* Metin */
+  --yt-spec-text-primary:                    #E8E8F0 !important;
+  --yt-spec-text-secondary:                  #8888A0 !important;
+  --yt-spec-text-disabled:                   #55556A !important;
+  --yt-spec-icon-active-other:               #E8E8F0 !important;
+  --yt-spec-icon-inactive:                   #8888A0 !important;
+
+  /* Çizgiler */
+  --yt-spec-outline:                         rgba(255, 255, 255, 0.07) !important;
+  --yt-spec-10-percent-layer:                rgba(255, 255, 255, 0.06) !important;
+
+  /* Focus */
+  --yt-spec-focus-overlay:                   rgba(123, 104, 238, 0.15) !important;
+
+  /* Stat bar */
+  --yt-spec-static-overlay-background-heavy: rgba(10, 10, 15, 0.85) !important;
+  --yt-spec-static-overlay-background-medium: rgba(10, 10, 15, 0.65) !important;
+  --yt-spec-static-overlay-background-light: rgba(10, 10, 15, 0.4) !important;
+}
+
+/* ── 3. Global Zemin & Font ───────────────────────────────────────────────────
+ * YTM'nin html/body/ytmusic-app arka planı Luna temasına çekiyoruz.
+ * ─────────────────────────────────────────────────────────────────────────── */
+
+html,
+body {
+  background-color: #0A0A0F !important;
+}
+
+ytmusic-app,
+#content,
+ytmusic-app-layout,
+[role="main"] {
+  background: #0A0A0F !important;
+}
+
+/* Font stack — sistem fontlarına fallback */
+* {
+  font-family:
+    'Inter',
+    'Segoe UI Variable',
+    'Segoe UI',
+    system-ui,
+    -apple-system,
+    sans-serif !important;
+  -webkit-font-smoothing: antialiased !important;
+  -moz-osx-font-smoothing: grayscale !important;
+}
+
+/* Sayısal değerler (süre, vs) için monospace */
+.time-info,
+.ytmusic-player-bar .time,
+[aria-label*="duration"],
+[aria-label*="time"] {
+  font-family:
+    'JetBrains Mono',
+    'Cascadia Code',
+    'Consolas',
+    monospace !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+/* ── 4. Scrollbar ─────────────────────────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(123, 104, 238, 0.28);
+  border-radius: 3px;
+  transition: background 150ms ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(123, 104, 238, 0.5);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* ── 5. Seçim rengi ──────────────────────────────────────────────────────── */
+
+::selection {
+  background: rgba(123, 104, 238, 0.32);
+  color: #E8E8F0;
+}
+
+/* ── 6. Navigasyon Bar / Header ──────────────────────────────────────────────
+ * YTM'nin en üstteki nav bar'ı. Luna'nın kendi TitleBar'ı BrowserView'ın
+ * üzerinde olduğu için YTM nav bar'ını tamamen gizlemiyoruz — kullanıcı
+ * YTM içinde gezinebilmeli. Sadece görünümünü Luna temasına uyarlıyoruz.
+ * ─────────────────────────────────────────────────────────────────────────── */
+
+ytmusic-nav-bar {
+  background: rgba(10, 10, 15, 0.88) !important;
+  backdrop-filter: blur(20px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(150%) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+  box-shadow: 0 1px 0 rgba(123, 104, 238, 0.15) !important;
+}
+
+/* Nav bar arama alanı */
+ytmusic-search-box,
+ytmusic-search-box input,
+#search-input,
+.ytmusic-search-box input {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 999px !important;
+  color: #E8E8F0 !important;
+  transition: border-color 180ms ease, box-shadow 180ms ease !important;
+}
+
+ytmusic-search-box input:focus,
+.ytmusic-search-box input:focus {
+  background: rgba(255, 255, 255, 0.09) !important;
+  border-color: rgba(123, 104, 238, 0.45) !important;
+  box-shadow: 0 0 0 3px rgba(123, 104, 238, 0.12) !important;
+  outline: none !important;
+}
+
+/* YTM nav bar butonları */
+ytmusic-nav-bar paper-icon-button,
+ytmusic-nav-bar yt-icon-button,
+ytmusic-nav-bar .icon-button {
+  color: #8888A0 !important;
+  transition: color 120ms ease !important;
+}
+
+ytmusic-nav-bar paper-icon-button:hover,
+ytmusic-nav-bar yt-icon-button:hover,
+ytmusic-nav-bar .icon-button:hover {
+  color: #E8E8F0 !important;
+}
+
+/* ── 7. Sol Sidebar / Guide ───────────────────────────────────────────────────
+ * YouTube Music'in sol navigasyon paneli.
+ * ─────────────────────────────────────────────────────────────────────────── */
+
+ytmusic-app-layout[is-guide-open] #guide-wrapper,
+ytmusic-guide-renderer,
+#guide,
+ytmusic-app[guide-persistent-and-visible] ytmusic-guide-renderer {
+  background: rgba(12, 12, 18, 0.95) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Sidebar item'ları */
+ytmusic-guide-section-renderer a,
+ytmusic-guide-entry-renderer a,
+.guide-item,
+#items ytmusic-guide-entry-renderer {
+  color: #8888A0 !important;
+  border-radius: 8px !important;
+  transition:
+    background var(--luna-dur-normal) var(--luna-ease-out),
+    color var(--luna-dur-fast) ease !important;
+}
+
+ytmusic-guide-section-renderer a:hover,
+ytmusic-guide-entry-renderer a:hover,
+.guide-item:hover {
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: #E8E8F0 !important;
+}
+
+/* Aktif sidebar item — accent bar + glow */
+ytmusic-guide-entry-renderer[is-selected] a,
+ytmusic-guide-entry-renderer[aria-selected="true"] a,
+.guide-entry-link[aria-selected="true"] {
+  background: rgba(123, 104, 238, 0.10) !important;
+  color: #9580FF !important;
+  border-left: 3px solid #7B68EE !important;
+  box-shadow: inset 3px 0 8px rgba(123, 104, 238, 0.15) !important;
+}
+
+ytmusic-guide-entry-renderer[is-selected] yt-icon,
+ytmusic-guide-entry-renderer[aria-selected="true"] yt-icon {
+  color: #9580FF !important;
+  filter: drop-shadow(0 0 4px rgba(123, 104, 238, 0.3)) !important;
+}
+
+/* Section ayırıcı */
+ytmusic-guide-section-renderer + ytmusic-guide-section-renderer,
+.guide-section + .guide-section {
+  border-top: 1px solid rgba(255, 255, 255, 0.05) !important;
+  margin-top: 8px !important;
+  padding-top: 8px !important;
+}
+
+/* Sidebar thin scrollbar */
+ytmusic-guide-renderer::-webkit-scrollbar,
+#guide::-webkit-scrollbar,
+#guide-wrapper::-webkit-scrollbar {
+  width: 4px !important;
+}
+
+ytmusic-guide-renderer::-webkit-scrollbar-thumb,
+#guide::-webkit-scrollbar-thumb,
+#guide-wrapper::-webkit-scrollbar-thumb {
+  background: rgba(123, 104, 238, 0.20) !important;
+  border-radius: 2px !important;
+}
+
+ytmusic-guide-renderer::-webkit-scrollbar-thumb:hover,
+#guide::-webkit-scrollbar-thumb:hover,
+#guide-wrapper::-webkit-scrollbar-thumb:hover {
+  background: rgba(123, 104, 238, 0.40) !important;
+}
+
+/* Sidebar playlist/library thumbnail'ları */
+ytmusic-guide-entry-renderer ytmusic-thumbnail-renderer,
+ytmusic-guide-entry-renderer yt-img-shadow,
+ytmusic-guide-entry-renderer img {
+  border-radius: 6px !important;
+  transition: opacity 200ms ease !important;
+}
+
+ytmusic-guide-entry-renderer:hover img {
+  opacity: 0.85 !important;
+}
+
+/* ── 8. Player Bar ────────────────────────────────────────────────────────────
+ * Sayfanın altındaki müzik oynatıcı. Luna'nın en çok özelleştirdiği bölüm.
+ * Premium glassmorphism, glow efektleri, hover micro-interaction'lar.
+ * ─────────────────────────────────────────────────────────────────────────── */
+
+ytmusic-player-bar {
+  background: rgba(10, 10, 15, 0.88) !important;
+  backdrop-filter: blur(32px) saturate(170%) !important;
+  -webkit-backdrop-filter: blur(32px) saturate(170%) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.07) !important;
+  box-shadow:
+    0 -1px 0 rgba(123, 104, 238, 0.12),
+    0 -4px 24px rgba(0, 0, 0, 0.3) !important;
+  transition: box-shadow 300ms ease !important;
+}
+
+/* Progress / seek bar ─────────────────────────────────────────────────────── */
+
+ytmusic-player-bar #progress-bar,
+ytmusic-player-bar paper-slider,
+ytmusic-player-bar #sliderContainer {
+  --paper-slider-active-color:    #7B68EE !important;
+  --paper-slider-knob-color:      #9580FF !important;
+  --paper-slider-secondary-color: rgba(123, 104, 238, 0.35) !important;
+  --paper-slider-container-color: rgba(255, 255, 255, 0.12) !important;
+  --paper-slider-height:          3px !important;
+  --paper-slider-knob-start-color: transparent !important;
+  --paper-slider-knob-start-border-color: transparent !important;
+}
+
+/* Hover'da progress bar kalınlaş */
+ytmusic-player-bar #progress-bar:hover,
+ytmusic-player-bar paper-slider:hover {
+  --paper-slider-height: 5px !important;
+}
+
+ytmusic-player-bar #progress-bar #sliderBar,
+ytmusic-player-bar paper-slider #sliderBar {
+  transition: height 150ms var(--luna-ease-out) !important;
+}
+
+/* Progress bar dolum rengi + glow */
+ytmusic-player-bar .paper-slider-active-color.paper-progress,
+ytmusic-player-bar #activeProgress {
+  background: linear-gradient(90deg, #7B68EE, #9580FF) !important;
+  box-shadow: 0 0 8px rgba(123, 104, 238, 0.5), 0 0 2px rgba(123, 104, 238, 0.3) !important;
+  border-radius: 2px !important;
+}
+
+/* Progress knob — sadece hover'da görünsün */
+ytmusic-player-bar paper-slider #sliderKnobInner,
+ytmusic-player-bar #sliderKnobInner {
+  background: #9580FF !important;
+  transform: scale(0) !important;
+  transition: transform 150ms var(--luna-ease-spring) !important;
+}
+
+ytmusic-player-bar paper-slider:hover #sliderKnobInner,
+ytmusic-player-bar paper-slider:focus #sliderKnobInner,
+ytmusic-player-bar #progress-bar:hover #sliderKnobInner {
+  transform: scale(1) !important;
+}
+
+/* Albüm kapağı ────────────────────────────────────────────────────────────── */
+
+ytmusic-player-bar #song-image,
+ytmusic-player-bar ytmusic-thumbnail-renderer,
+ytmusic-player-bar #song-image yt-img-shadow,
+ytmusic-player-bar #song-image img {
+  border-radius: 8px !important;
+  overflow: hidden !important;
+  transition:
+    box-shadow var(--luna-dur-normal) var(--luna-ease-out),
+    transform var(--luna-dur-slow) var(--luna-ease-spring) !important;
+}
+
+ytmusic-player-bar #song-image:hover img,
+ytmusic-player-bar ytmusic-thumbnail-renderer:hover img {
+  transform: scale(1.04) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Şarkı bilgisi metinleri ──────────────────────────────────────────────────── */
+
+ytmusic-player-bar .title,
+ytmusic-player-bar .content-info-wrapper .title,
+ytmusic-player-bar #song-name,
+ytmusic-player-bar .song-title {
+  color: #E8E8F0 !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.01em !important;
+  transition: color var(--luna-dur-fast) ease !important;
+}
+
+ytmusic-player-bar .title:hover,
+ytmusic-player-bar .song-title:hover {
+  color: #9580FF !important;
+}
+
+ytmusic-player-bar .byline,
+ytmusic-player-bar #artist-name,
+ytmusic-player-bar .secondary-title,
+ytmusic-player-bar .subtitle {
+  color: #8888A0 !important;
+  font-size: 12px !important;
+  transition: color var(--luna-dur-fast) ease !important;
+}
+
+ytmusic-player-bar .byline a:hover {
+  color: #E8E8F0 !important;
+}
+
+/* Süre metni */
+ytmusic-player-bar .time-info,
+ytmusic-player-bar span.ytmusic-player-bar {
+  color: #8888A0 !important;
+  font-size: 12px !important;
+  font-family: 'JetBrains Mono', 'Consolas', monospace !important;
+}
+
+/* Oynatma kontrol butonları ────────────────────────────────────────────────── */
+
+ytmusic-player-bar paper-icon-button,
+ytmusic-player-bar yt-icon-button,
+ytmusic-player-bar .control-icons paper-icon-button {
+  color: #8888A0 !important;
+  transition:
+    color var(--luna-dur-fast) ease,
+    transform 120ms var(--luna-ease-spring),
+    opacity var(--luna-dur-fast) ease !important;
+}
+
+ytmusic-player-bar paper-icon-button:hover,
+ytmusic-player-bar yt-icon-button:hover {
+  color: #E8E8F0 !important;
+  transform: scale(1.1) !important;
+}
+
+ytmusic-player-bar paper-icon-button:active,
+ytmusic-player-bar yt-icon-button:active {
+  transform: scale(0.9) !important;
+  opacity: 0.7 !important;
+}
+
+/* Play/Pause butonu — daha büyük */
+ytmusic-player-bar #play-pause-button,
+ytmusic-player-bar .ytmusic-player-bar[id="play-pause-button"] {
+  color: #E8E8F0 !important;
+}
+
+ytmusic-player-bar #play-pause-button:hover {
+  color: #ffffff !important;
+  transform: scale(1.15) !important;
+}
+
+/* Like / Dislike butonları */
+ytmusic-player-bar #like-button-renderer,
+ytmusic-player-bar ytmusic-like-button-renderer {
+  transition: transform 120ms var(--luna-ease-spring) !important;
+}
+
+ytmusic-player-bar ytmusic-like-button-renderer yt-button-shape button[aria-pressed="true"],
+ytmusic-player-bar ytmusic-like-button-renderer paper-icon-button[aria-pressed="true"] {
+  color: #7B68EE !important;
+}
+
+ytmusic-player-bar ytmusic-like-button-renderer yt-button-shape button:active,
+ytmusic-player-bar ytmusic-like-button-renderer paper-icon-button:active {
+  transform: scale(1.3) !important;
+}
+
+/* Liked state — accent glow */
+ytmusic-player-bar ytmusic-like-button-renderer yt-button-shape button[aria-pressed="true"],
+ytmusic-player-bar ytmusic-like-button-renderer paper-icon-button[aria-pressed="true"] {
+  filter: drop-shadow(0 0 6px rgba(123, 104, 238, 0.5)) !important;
+}
+
+/* Volume slider */
+ytmusic-player-bar #volume-slider,
+ytmusic-player-bar paper-slider.volume-slider {
+  --paper-slider-active-color:    #7B68EE !important;
+  --paper-slider-knob-color:      #9580FF !important;
+  --paper-slider-container-color: rgba(255, 255, 255, 0.12) !important;
+  --paper-slider-height:          3px !important;
+}
+
+/* Volume knob — hover'da büyüsün */
+ytmusic-player-bar #volume-slider #sliderKnobInner,
+ytmusic-player-bar paper-slider.volume-slider #sliderKnobInner {
+  background: #9580FF !important;
+  transform: scale(0) !important;
+  transition: transform 150ms cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+ytmusic-player-bar #volume-slider:hover #sliderKnobInner,
+ytmusic-player-bar paper-slider.volume-slider:hover #sliderKnobInner {
+  transform: scale(1) !important;
+}
+
+/* Volume slider hover'da kalınlaş */
+ytmusic-player-bar #volume-slider:hover,
+ytmusic-player-bar paper-slider.volume-slider:hover {
+  --paper-slider-height: 5px !important;
+}
+
+/* ── 9. Repeat / Shuffle Butonları ───────────────────────────────────────── */
+
+ytmusic-player-bar #repeat-button[aria-pressed="true"],
+ytmusic-player-bar #shuffle-button[aria-pressed="true"],
+ytmusic-player-bar .ytmusic-player-bar tp-yt-paper-icon-button.active,
+ytmusic-player-bar [data-active="true"] {
+  color: #7B68EE !important;
+}
+
+/* ── 10. Content Area / Page Body ────────────────────────────────────────────
+ * Merkez içerik alanı: Discover, Library, Playlist sayfaları.
+ * ─────────────────────────────────────────────────────────────────────────── */
+
+ytmusic-browse-page,
+ytmusic-playlist-shelf-renderer,
+ytmusic-section-list-renderer,
+ytmusic-browse-page > #content,
+ytmusic-two-row-item-renderer,
+ytmusic-responsive-list-item-renderer {
+  background: transparent !important;
+}
+
+/* Page entry animasyonu — sayfa değişimlerinde soluk giriş */
+ytmusic-browse-page #content,
+ytmusic-section-list-renderer #contents {
+  animation: luna-page-in 220ms var(--luna-ease-out) both !important;
+}
+
+@keyframes luna-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── 11. Müzik Kartları ───────────────────────────────────────────────────────
+ * two-row-item: album, playlist, artist kartları
+ * ─────────────────────────────────────────────────────────────────────────── */
+
+ytmusic-two-row-item-renderer,
+ytmusic-grid-renderer ytmusic-two-row-item-renderer,
+.ytmusic-two-row-item-renderer {
+  border-radius: 12px !important;
+  transition:
+    background var(--luna-dur-normal) var(--luna-ease-out),
+    transform var(--luna-dur-slow) var(--luna-ease-spring),
+    box-shadow var(--luna-dur-normal) ease !important;
+}
+
+ytmusic-two-row-item-renderer:hover {
+  background: rgba(255, 255, 255, 0.05) !important;
+  transform: translateY(-4px) !important;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.35),
+    0 2px 8px rgba(0, 0, 0, 0.25) !important;
+}
+
+ytmusic-two-row-item-renderer:active {
+  transform: translateY(-1px) scale(0.98) !important;
+  transition-duration: 100ms !important;
+}
+
+/* Kart thumbnail */
+ytmusic-two-row-item-renderer ytmusic-thumbnail-renderer,
+ytmusic-two-row-item-renderer yt-img-shadow,
+ytmusic-two-row-item-renderer img {
+  transition:
+    box-shadow var(--luna-dur-normal) ease,
+    filter var(--luna-dur-normal) ease !important;
+}
+
+ytmusic-two-row-item-renderer:hover ytmusic-thumbnail-renderer,
+ytmusic-two-row-item-renderer:hover yt-img-shadow {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* Kart metin */
+ytmusic-two-row-item-renderer .title,
+ytmusic-two-row-item-renderer .details .title {
+  color: #E8E8F0 !important;
+  font-weight: 500 !important;
+  transition: color var(--luna-dur-fast) ease !important;
+}
+
+ytmusic-two-row-item-renderer:hover .title {
+  color: #ffffff !important;
+}
+
+ytmusic-two-row-item-renderer .subtitle,
+ytmusic-two-row-item-renderer .secondary-title {
+  color: #8888A0 !important;
+}
+
+/* Kart grid boşluk — daha havadar */
+ytmusic-grid-renderer #items {
+  gap: 20px !important;
+}
+
+/* Kart thumbnail radius */
+ytmusic-two-row-item-renderer ytmusic-thumbnail-renderer,
+ytmusic-two-row-item-renderer yt-img-shadow {
+  border-radius: 12px !important;
+  overflow: hidden !important;
+  position: relative !important;
+}
+
+/* ── 12. Liste Öğeleri (Müzik Listesi) ────────────────────────────────────── */
+
+ytmusic-responsive-list-item-renderer,
+ytmusic-playlist-panel-video-renderer,
+.ytmusic-music-shelf-renderer > .ytmusic-music-shelf-renderer {
+  border-radius: 8px !important;
+  transition:
+    background var(--luna-dur-normal) var(--luna-ease-out) !important;
+}
+
+ytmusic-responsive-list-item-renderer:hover,
+ytmusic-playlist-panel-video-renderer:hover {
+  background: rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Aktif çalınan şarkı */
+ytmusic-responsive-list-item-renderer[is-playing],
+ytmusic-playlist-panel-video-renderer[is-selected] {
+  background: rgba(123, 104, 238, 0.1) !important;
+}
+
+ytmusic-responsive-list-item-renderer[is-playing] .title,
+ytmusic-playlist-panel-video-renderer[is-selected] .title {
+  color: #9580FF !important;
+}
+
+/* Satır içi play buton hover'da göster */
+ytmusic-responsive-list-item-renderer .play-button,
+ytmusic-playlist-panel-video-renderer .play-button {
+  opacity: 0 !important;
+  transition: opacity var(--luna-dur-fast) ease !important;
+}
+
+ytmusic-responsive-list-item-renderer:hover .play-button,
+ytmusic-playlist-panel-video-renderer:hover .play-button {
+  opacity: 1 !important;
+}
+
+/* Liste öğesi metin renkleri */
+ytmusic-responsive-list-item-renderer .title,
+ytmusic-playlist-panel-video-renderer .title {
+  color: #E8E8F0 !important;
+}
+
+ytmusic-responsive-list-item-renderer .secondary-title,
+ytmusic-responsive-list-item-renderer .subtitle,
+ytmusic-playlist-panel-video-renderer .byline {
+  color: #8888A0 !important;
+}
+
+/* ── 13. Sidebar Queue (Çalma Sırası) ─────────────────────────────────────── */
+
+ytmusic-tab-renderer,
+ytmusic-player-queue,
+#side-panel,
+ytmusic-player-queue-item {
+  background: #12121A !important;
+}
+
+ytmusic-player-queue {
+  border-left: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+/* Queue thin scrollbar */
+ytmusic-player-queue::-webkit-scrollbar,
+#side-panel::-webkit-scrollbar {
+  width: 4px !important;
+}
+
+ytmusic-player-queue::-webkit-scrollbar-thumb,
+#side-panel::-webkit-scrollbar-thumb {
+  background: rgba(123, 104, 238, 0.18) !important;
+  border-radius: 2px !important;
+}
+
+ytmusic-player-queue::-webkit-scrollbar-thumb:hover,
+#side-panel::-webkit-scrollbar-thumb:hover {
+  background: rgba(123, 104, 238, 0.35) !important;
+}
+
+ytmusic-player-queue-item {
+  border-radius: 8px !important;
+  transition:
+    background 200ms ease,
+    border-left 200ms ease,
+    transform 200ms ease !important;
+  border-left: 3px solid transparent !important;
+  margin: 2px 4px !important;
+}
+
+ytmusic-player-queue-item:hover {
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+
+/* Aktif şarkı — accent bar + subtle glow */
+ytmusic-player-queue-item[is-selected] {
+  background: rgba(123, 104, 238, 0.10) !important;
+  border-left: 3px solid #7B68EE !important;
+  box-shadow: inset 3px 0 10px rgba(123, 104, 238, 0.12) !important;
+}
+
+ytmusic-player-queue-item[is-selected] .song-title {
+  color: #9580FF !important;
+  font-weight: 500 !important;
+}
+
+/* Queue item thumbnail */
+ytmusic-player-queue-item ytmusic-thumbnail-renderer,
+ytmusic-player-queue-item yt-img-shadow,
+ytmusic-player-queue-item img {
+  border-radius: 6px !important;
+}
+
+/* Queue item hover — play icon */
+ytmusic-player-queue-item:hover .play-button {
+  opacity: 1 !important;
+}
+
+/* Queue item drag handle — hover'da görünür */
+ytmusic-player-queue-item .drag-handle {
+  opacity: 0 !important;
+  transition: opacity 150ms ease !important;
+}
+
+ytmusic-player-queue-item:hover .drag-handle {
+  opacity: 0.5 !important;
+}
+
+/* ── 14. Modal / Dialog / Sheet ──────────────────────────────────────────────
+ * Context menu'lar, option sheet'leri, dialog kutuları.
+ * ─────────────────────────────────────────────────────────────────────────── */
+
+ytmusic-menu-popup-renderer,
+tp-yt-iron-dropdown,
+ytmusic-tooltip-renderer,
+.tp-yt-paper-dialog,
+tp-yt-paper-dialog {
+  background: #1A1A25 !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 12px !important;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.6),
+    0 2px 8px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+}
+
+/* Context menu item'ları */
+ytmusic-menu-popup-renderer ytmusic-toggle-menu-service-item-renderer a,
+ytmusic-menu-popup-renderer ytmusic-menu-service-item-renderer a,
+ytmusic-menu-popup-renderer tp-yt-paper-item,
+ytmusic-menu-navigation-item-renderer a {
+  color: #E8E8F0 !important;
+  border-radius: 8px !important;
+  transition:
+    background var(--luna-dur-fast) ease,
+    color var(--luna-dur-fast) ease !important;
+}
+
+ytmusic-menu-popup-renderer tp-yt-paper-item:hover,
+ytmusic-menu-popup-renderer ytmusic-menu-service-item-renderer a:hover,
+ytmusic-menu-navigation-item-renderer a:hover {
+  background: rgba(255, 255, 255, 0.07) !important;
+  color: #ffffff !important;
+}
+
+/* Menu ikonlar */
+ytmusic-menu-popup-renderer yt-icon,
+ytmusic-menu-popup-renderer iron-icon {
+  color: #8888A0 !important;
+}
+
+ytmusic-menu-popup-renderer tp-yt-paper-item:hover yt-icon,
+ytmusic-menu-popup-renderer tp-yt-paper-item:hover iron-icon {
+  color: #E8E8F0 !important;
+}
+
+/* ── 15. Chip'ler / Filtre Etiketleri ────────────────────────────────────── */
+
+ytmusic-chip-cloud-chip-renderer,
+.chip,
+yt-chip-cloud-chip-renderer {
+  background: rgba(255, 255, 255, 0.07) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 999px !important;
+  color: #8888A0 !important;
+  transition:
+    background var(--luna-dur-normal) ease,
+    border-color var(--luna-dur-normal) ease,
+    color var(--luna-dur-normal) ease !important;
+}
+
+ytmusic-chip-cloud-chip-renderer:hover,
+yt-chip-cloud-chip-renderer:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  color: #E8E8F0 !important;
+}
+
+ytmusic-chip-cloud-chip-renderer[is-selected],
+yt-chip-cloud-chip-renderer[is-selected],
+ytmusic-chip-cloud-chip-renderer[aria-selected="true"] {
+  background: rgba(123, 104, 238, 0.2) !important;
+  border-color: rgba(123, 104, 238, 0.45) !important;
+  color: #9580FF !important;
+}
+
+/* ── 16. Skeleton / Loading Shimmer ──────────────────────────────────────────
+ * İçerik yüklenirken görünen placeholder shimmer efekti.
+ * ─────────────────────────────────────────────────────────────────────────── */
+
+ytmusic-skeleton-renderer,
+[placeholder],
+.skeleton {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-radius: 6px !important;
+  overflow: hidden !important;
+  position: relative !important;
+}
+
+ytmusic-skeleton-renderer::after,
+[placeholder]::after,
+.skeleton::after {
+  content: '' !important;
+  position: absolute !important;
+  inset: 0 !important;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.06) 40%,
+    rgba(255, 255, 255, 0.1) 50%,
+    rgba(255, 255, 255, 0.06) 60%,
+    transparent 100%
+  ) !important;
+  background-size: 200% 100% !important;
+  animation: luna-shimmer 1.6s ease-in-out infinite !important;
+}
+
+@keyframes luna-shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── 17. Focus Rings ─────────────────────────────────────────────────────────
+ * Klavye navigasyonu için görünür focus göstergeleri.
+ * ─────────────────────────────────────────────────────────────────────────── */
+
+:focus-visible {
+  outline: 2px solid rgba(123, 104, 238, 0.7) !important;
+  outline-offset: 2px !important;
+  border-radius: 4px !important;
+}
+
+/* Paper elemanları için */
+paper-icon-button:focus-visible,
+yt-icon-button:focus-visible,
+tp-yt-paper-button:focus-visible {
+  outline: 2px solid rgba(123, 104, 238, 0.7) !important;
+  outline-offset: 2px !important;
+  border-radius: 50% !important;
+}
+
+/* ── 18. Toast / Snackbar Bildirimleri ────────────────────────────────────── */
+
+tp-yt-paper-toast,
+.toast,
+#snackbar,
+ytmusic-notification-action-renderer {
+  background: #1A1A25 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 10px !important;
+  color: #E8E8F0 !important;
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.5),
+    0 1px 3px rgba(0, 0, 0, 0.3) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+}
+
+/* ── 19. Buton Bileşenleri ───────────────────────────────────────────────────
+ * YTM'nin farklı buton tiplerini Luna temasına uyarla.
+ * ─────────────────────────────────────────────────────────────────────────── */
+
+/* Primary / CTA butonu */
+ytmusic-button-renderer[button-next] tp-yt-paper-button,
+.ytmusic-button-renderer[button-next],
+tp-yt-paper-button.style-primary {
+  background: #7B68EE !important;
+  color: #ffffff !important;
+  border-radius: 8px !important;
+  transition:
+    background var(--luna-dur-fast) ease,
+    transform 120ms var(--luna-ease-spring),
+    box-shadow var(--luna-dur-normal) ease !important;
+}
+
+ytmusic-button-renderer[button-next] tp-yt-paper-button:hover,
+tp-yt-paper-button.style-primary:hover {
+  background: #9580FF !important;
+  box-shadow: 0 4px 16px rgba(123, 104, 238, 0.4) !important;
+}
+
+ytmusic-button-renderer[button-next] tp-yt-paper-button:active,
+tp-yt-paper-button.style-primary:active {
+  transform: scale(0.97) !important;
+}
+
+/* Secondary butonu */
+tp-yt-paper-button.style-secondary,
+ytmusic-button-renderer tp-yt-paper-button.style-secondary {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #E8E8F0 !important;
+  border-radius: 8px !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  transition:
+    background var(--luna-dur-fast) ease,
+    border-color var(--luna-dur-fast) ease !important;
+}
+
+tp-yt-paper-button.style-secondary:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+/* ── 20. Header / Shelf Başlıkları ───────────────────────────────────────── */
+
+ytmusic-shelf-renderer .title,
+ytmusic-music-shelf-renderer .title-text,
+ytmusic-carousel-shelf-renderer .title,
+h2.ytmusic-shelf-renderer,
+.title-text.ytmusic-shelf-renderer {
+  color: #E8E8F0 !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.02em !important;
+}
+
+.browse-all,
+.ytmusic-shelf-renderer .browse-all-text {
+  color: #7B68EE !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  transition: color var(--luna-dur-fast) ease !important;
+}
+
+.browse-all:hover,
+.ytmusic-shelf-renderer .browse-all-text:hover {
+  color: #9580FF !important;
+}
+
+/* ── 21. Playlist / Album Header ─────────────────────────────────────────── */
+
+ytmusic-detail-header-renderer,
+ytmusic-immersive-header-renderer {
+  background: linear-gradient(
+    180deg,
+    rgba(123, 104, 238, 0.08) 0%,
+    transparent 100%
+  ) !important;
+}
+
+ytmusic-detail-header-renderer .title,
+ytmusic-immersive-header-renderer .title {
+  color: #E8E8F0 !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.03em !important;
+}
+
+ytmusic-detail-header-renderer .subtitle,
+ytmusic-immersive-header-renderer .subtitle {
+  color: #8888A0 !important;
+}
+
+/* ── 22. Arama Sonuçları ─────────────────────────────────────────────────── */
+
+ytmusic-search-page ytmusic-shelf-renderer,
+ytmusic-search-page ytmusic-music-shelf-renderer {
+  margin-bottom: 24px !important;
+}
+
+ytmusic-search-page .shelf-header-container .title {
+  color: #8888A0 !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.08em !important;
+}
+
+/* ── 23. Radio / Mix Banner ────────────────────────────────────────────────── */
+
+ytmusic-mix-header-renderer {
+  background: rgba(123, 104, 238, 0.08) !important;
+  border-radius: 12px !important;
+}
+
+/* ── 24. Sağ Klik Menü Override ──────────────────────────────────────────── */
+
+ytmusic-menu-popup-renderer {
+  background: rgba(20, 20, 30, 0.96) !important;
+  backdrop-filter: blur(20px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(150%) !important;
+}
+
+/* ── 25. Input'lar (Playlist adı, vb.) ─────────────────────────────────────── */
+
+tp-yt-paper-input input,
+tp-yt-paper-textarea textarea,
+ytmusic-formatted-string input {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-bottom: 2px solid rgba(123, 104, 238, 0.4) !important;
+  color: #E8E8F0 !important;
+  caret-color: #7B68EE !important;
+}
+
+tp-yt-paper-input input:focus,
+tp-yt-paper-textarea textarea:focus {
+  border-bottom-color: #7B68EE !important;
+  outline: none !important;
+  box-shadow: 0 2px 0 #7B68EE !important;
+}
+
+/* ── 26. Video Thumbnail Overlay ────────────────────────────────────────────
+ * Müzik video ve klipler için thumbnail üzerindeki play butonu.
+ * ─────────────────────────────────────────────────────────────────────────── */
+
+ytmusic-thumbnail-overlay-toggle-button-renderer,
+ytmusic-thumbnail-overlay-playability-status-renderer,
+.thumbnail-overlay {
+  opacity: 0 !important;
+  transition: opacity 200ms ease, transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+  transform: scale(0.8) !important;
+}
+
+ytmusic-two-row-item-renderer:hover ytmusic-thumbnail-overlay-toggle-button-renderer,
+ytmusic-two-row-item-renderer:hover ytmusic-thumbnail-overlay-playability-status-renderer {
+  opacity: 1 !important;
+  transform: scale(1) !important;
+}
+
+/* Thumbnail üzerinde koyu gradient overlay — alt metin okunabilirliği */
+ytmusic-two-row-item-renderer ytmusic-thumbnail-renderer::after {
+  content: '' !important;
+  position: absolute !important;
+  inset: 0 !important;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.45) 0%, transparent 50%) !important;
+  border-radius: inherit !important;
+  opacity: 0 !important;
+  transition: opacity 250ms ease !important;
+  pointer-events: none !important;
+}
+
+ytmusic-two-row-item-renderer:hover ytmusic-thumbnail-renderer::after {
+  opacity: 1 !important;
+}
+
+/* ── 27. Linker / Separator ─────────────────────────────────────────────────── */
+
+tp-yt-paper-divider,
+.divider,
+ytmusic-guide-collapsible-section-entry-renderer::after {
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+
+/* ── 28. Micro-Interaction Animasyonları ──────────────────────────────────
+ * Global buton tıklama, tab geçişi ve sayfa geçişi efektleri.
+ * ─────────────────────────────────────────────────────────────────────────── */
+
+/* Tüm tıklanabilir elemanlar — subtle press efekti */
+ytmusic-two-row-item-renderer a:active,
+ytmusic-responsive-list-item-renderer:active,
+ytmusic-guide-entry-renderer a:active,
+ytmusic-chip-cloud-chip-renderer:active,
+yt-chip-cloud-chip-renderer:active,
+tp-yt-paper-button:active {
+  transform: scale(0.97) !important;
+  transition: transform 80ms ease !important;
+}
+
+/* Tab / chip geçiş indicator animasyonu */
+ytmusic-chip-cloud-chip-renderer[is-selected],
+yt-chip-cloud-chip-renderer[is-selected],
+ytmusic-chip-cloud-chip-renderer[aria-selected="true"] {
+  transition:
+    background 250ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 250ms ease,
+    color 250ms ease,
+    box-shadow 250ms ease !important;
+  box-shadow: 0 0 12px rgba(123, 104, 238, 0.2) !important;
+}
+
+/* Sayfa içeriği yüklenirken pulse efekti */
+@keyframes luna-content-pulse {
+  0%, 100% { opacity: 0.6; }
+  50%      { opacity: 1; }
+}
+
+/* Loading state için genel pulse */
+ytmusic-carousel-shelf-renderer[is-loading],
+ytmusic-grid-renderer[is-loading] {
+  animation: luna-content-pulse 1.5s ease-in-out infinite !important;
+}
+
+/* ── 29. Responsive Düzenlemeler ──────────────────────────────────────────
+ * Dar pencere boyutlarında otomatik uyarlama.
+ * ─────────────────────────────────────────────────────────────────────────── */
+
+/* Dar pencere: sidebar daha kompakt */
+@media (max-width: 900px) {
+  ytmusic-guide-renderer,
+  #guide,
+  #guide-wrapper {
+    width: 64px !important;
+    min-width: 64px !important;
+  }
+
+  /* Sidebar'da sadece ikonlar, metin gizle */
+  ytmusic-guide-entry-renderer .title,
+  ytmusic-guide-section-renderer .title,
+  ytmusic-guide-entry-renderer .subtitle {
+    display: none !important;
+  }
+
+  /* İkonları ortala */
+  ytmusic-guide-entry-renderer a {
+    justify-content: center !important;
+    padding: 12px 0 !important;
+  }
+}
+
+/* Player bar: dar pencerede şarkı bilgisi truncate */
+@media (max-width: 800px) {
+  ytmusic-player-bar .content-info-wrapper {
+    max-width: 140px !important;
+  }
+
+  ytmusic-player-bar .title,
+  ytmusic-player-bar .song-title {
+    font-size: 12px !important;
+  }
+
+  ytmusic-player-bar .byline,
+  ytmusic-player-bar .subtitle {
+    font-size: 10px !important;
+  }
+}
+
+/* Çok dar pencere: sağ panel kontrolleri gizle */
+@media (max-width: 600px) {
+  ytmusic-player-bar .right-controls-buttons {
+    display: none !important;
+  }
+}
+
+/* ── 30. Artık Gereksiz Elementleri Gizle ────────────────────────────────── */
+
+/* YTM'nin reklam alanları */
+ytmusic-display-ad-renderer,
+ytmusic-statement-banner-renderer,
+.ytp-ad-overlay-container {
+  display: none !important;
+}

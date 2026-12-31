@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https: data:;"
+    />
+    <meta name="viewport" content="width=350, initial-scale=1.0" />
+    <link rel="stylesheet" href="./styles.css" />
+    <title>Luna Music</title>
+  </head>
+  <body>
+    <!--
+      Mini Player — 350×80px frameless transparent window
+      Layout: [album art] [track info] [controls] [close]
+              [————————— progress bar (seekable) ————————]
+    -->
+    <div id="player">
+
+      <!-- Albüm kapağı (56×56) — tıklanınca ana pencereye döner -->
+      <div
+        class="art-wrap"
+        id="art-wrap"
+        role="button"
+        tabindex="0"
+        title="Ana pencereye dön"
+        aria-label="Ana pencereye dön"
+      >
+        <img
+          id="album-art"
+          class="album-art hidden"
+          src=""
+          alt="Albüm Kapağı"
+          draggable="false"
+        />
+        <div class="art-placeholder" id="art-placeholder" aria-hidden="true">
+          <!-- Luna hilal ikonu -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="10" fill="#7B68EE" opacity="0.25" />
+            <path
+              d="M8 12.5C8 10.5 10 8 12 8C14 8 16 10 16 12C16 14 14 16 12 16"
+              stroke="#7B68EE"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            />
+            <circle cx="12" cy="12" r="2" fill="#7B68EE" />
+          </svg>
+        </div>
+
+        <!-- Hover overlay: "Ana pencereye dön" ipucu -->
+        <div class="art-overlay" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white" opacity="0.9">
+            <path d="M19 11H7.83l4.88-4.88c.39-.39.39-1.03 0-1.42-.39-.39-1.02-.39-1.41 0l-6.59 6.59c-.39.39-.39 1.02 0 1.41l6.59 6.59c.39.39 1.02.39 1.41 0 .39-.39.39-1.02 0-1.41L7.83 13H19c.55 0 1-.45 1-1s-.45-1-1-1z"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Şarkı bilgisi -->
+      <div class="track-info">
+        <div class="track-title" id="track-title">Luna Music</div>
+        <div class="track-artist" id="track-artist">Müzik Bekleniyor...</div>
+      </div>
+
+      <!-- Kontroller: Önceki, Oynat/Duraklat, Sonraki, Kapat -->
+      <div class="controls" id="controls">
+        <button class="ctrl-btn" id="btn-prev" title="Önceki" aria-label="Önceki">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z" />
+          </svg>
+        </button>
+
+        <button class="ctrl-btn ctrl-btn--play" id="btn-play" title="Oynat" aria-label="Oynat/Duraklat">
+          <!-- İkon JS tarafından güncellenir -->
+          <svg id="icon-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+          <svg id="icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="hidden">
+            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+          </svg>
+        </button>
+
+        <button class="ctrl-btn" id="btn-next" title="Sonraki" aria-label="Sonraki">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M6 18l8.5-6L6 6v12zM16 6h2v12h-2z" />
+          </svg>
+        </button>
+
+        <button class="ctrl-btn ctrl-btn--close" id="btn-close" title="Kapat" aria-label="Mini player'ı kapat">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+          </svg>
+        </button>
+      </div>
+
+      <!--
+        İlerleme çubuğu (altta, tıklanabilir + sürüklenebilir)
+        Gerçek hit alanı 14px, görsel çizgi 3px → hover'da 5px
+        JS: mousedown/mousemove → seekTo()
+      -->
+      <div
+        class="progress-track"
+        id="progress-track"
+        role="slider"
+        aria-label="İlerleme"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="0"
+      >
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+    </div><!-- /#player -->
+
+    <script type="module" src="./index.ts"></script>
+  </body>
+</html>

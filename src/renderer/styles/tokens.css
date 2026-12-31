@@ -1,0 +1,312 @@
+/* ─── Luna Music — Moonlit Design System Tokens ─────────────────────────────── */
+
+/* ─── Font Face Declarations ─────────────────────────────────────────────────── */
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/Inter-Regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/Inter-Medium.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/Inter-SemiBold.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/Inter-Bold.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Instrument Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/InstrumentSans-Medium.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Instrument Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/InstrumentSans-SemiBold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/JetBrainsMono-Medium.ttf') format('truetype');
+}
+
+/* ─── Root Variables ─────────────────────────────────────────────────────────── */
+
+:root {
+  /* ── Color Palette ──────────────────────────────────────────────────────── */
+
+  --luna-bg-base:        #0B0B10;
+  --luna-bg-elevated:    #14141C;
+  --luna-bg-surface:     #1B1B26;
+  --luna-bg-hover:       #22222F;
+  --luna-bg-active:      #2A2A3A;
+
+  --luna-border-subtle:  rgba(255, 255, 255, 0.06);
+  --luna-border-default: rgba(255, 255, 255, 0.10);
+  --luna-border-strong:  rgba(255, 255, 255, 0.16);
+
+  --luna-text-primary:   #F1F1F5;
+  --luna-text-secondary: #A0A0B0;
+  --luna-text-tertiary:  #6B6B7D;
+  --luna-text-disabled:  #4A4A58;
+
+  --luna-accent:         #7C5CFF;
+  --luna-accent-hover:   #9179FF;
+  --luna-accent-glow:    rgba(124, 92, 255, 0.20);
+  --luna-accent-subtle:  rgba(124, 92, 255, 0.08);
+
+  --luna-success:        #4ADE80;
+  --luna-warning:        #FBBF24;
+  --luna-error:          #F87171;
+
+  /* Dynamic — updated per-track from album art dominant color */
+  --luna-dynamic-accent: #7C5CFF;
+  --luna-dynamic-glow:   rgba(124, 92, 255, 0.15);
+
+  /* ── Typography ─────────────────────────────────────────────────────────── */
+
+  --luna-font-display: 'Instrument Sans', 'Inter', system-ui, sans-serif;
+  --luna-font-body:    'Inter', -apple-system, 'Segoe UI Variable', system-ui, sans-serif;
+  --luna-font-mono:    'JetBrains Mono', 'Cascadia Code', 'Fira Code', monospace;
+
+  /* Type scale: size / line-height / letter-spacing */
+  --luna-text-xs-size:   11px;
+  --luna-text-xs-lh:     1.4;
+  --luna-text-xs-ls:     -0.01em;
+
+  --luna-text-sm-size:   12px;
+  --luna-text-sm-lh:     1.5;
+  --luna-text-sm-ls:     -0.01em;
+
+  --luna-text-base-size: 13px;
+  --luna-text-base-lh:   1.5;
+  --luna-text-base-ls:   -0.005em;
+
+  --luna-text-md-size:   14px;
+  --luna-text-md-lh:     1.5;
+  --luna-text-md-ls:     -0.005em;
+
+  --luna-text-lg-size:   16px;
+  --luna-text-lg-lh:     1.4;
+  --luna-text-lg-ls:     -0.01em;
+
+  --luna-text-xl-size:   20px;
+  --luna-text-xl-lh:     1.3;
+  --luna-text-xl-ls:     -0.015em;
+
+  --luna-text-2xl-size:  28px;
+  --luna-text-2xl-lh:    1.2;
+  --luna-text-2xl-ls:    -0.02em;
+
+  --luna-text-3xl-size:  40px;
+  --luna-text-3xl-lh:    1.1;
+  --luna-text-3xl-ls:    -0.025em;
+
+  --luna-text-4xl-size:  48px;
+  --luna-text-4xl-lh:    1.05;
+  --luna-text-4xl-ls:    -0.035em;
+
+  /* ── Spacing (4px base grid) ────────────────────────────────────────────── */
+
+  --luna-space-1:  4px;
+  --luna-space-2:  8px;
+  --luna-space-3:  12px;
+  --luna-space-4:  16px;
+  --luna-space-5:  20px;
+  --luna-space-6:  24px;
+  --luna-space-8:  32px;
+  --luna-space-10: 40px;
+  --luna-space-12: 48px;
+  --luna-space-14: 56px;
+  --luna-space-16: 64px;
+
+  /* ── Radii ──────────────────────────────────────────────────────────────── */
+
+  --luna-radius-sm:   6px;
+  --luna-radius-md:   10px;
+  --luna-radius-lg:   14px;
+  --luna-radius-xl:   20px;
+  --luna-radius-2xl:  24px;
+  --luna-radius-full: 9999px;
+
+  /* ── Shadows ─────────────────────────────────────────────────────────────── */
+
+  --luna-shadow-sm:   0 1px 3px rgba(0, 0, 0, 0.25), 0 1px 2px rgba(0, 0, 0, 0.15);
+  --luna-shadow-md:   0 4px 12px rgba(0, 0, 0, 0.30), 0 2px 4px rgba(0, 0, 0, 0.20);
+  --luna-shadow-lg:   0 8px 32px rgba(0, 0, 0, 0.40), 0 2px 8px rgba(0, 0, 0, 0.25);
+  --luna-shadow-xl:   0 16px 48px rgba(0, 0, 0, 0.50), 0 4px 16px rgba(0, 0, 0, 0.30);
+  --luna-shadow-glow: 0 0 20px rgba(124, 92, 255, 0.25), 0 0 6px rgba(124, 92, 255, 0.15);
+
+  /* ── Z-Index Layers ─────────────────────────────────────────────────────── */
+
+  --luna-z-base:    1;
+  --luna-z-card:    10;
+  --luna-z-sidebar: 50;
+  --luna-z-player:  100;
+  --luna-z-overlay: 200;
+  --luna-z-modal:   300;
+  --luna-z-toast:   400;
+
+  /* ── Blur ───────────────────────────────────────────────────────────────── */
+
+  --luna-blur-sm:    8px;
+  --luna-blur-md:    20px;
+  --luna-blur-lg:    40px;
+  --luna-blur-ultra: 150px;
+
+  /* ── Glassmorphism ──────────────────────────────────────────────────────── */
+
+  --luna-glass-bg:      rgba(10, 10, 15, 0.75);
+  --luna-glass-bg-heavy: rgba(10, 10, 15, 0.90);
+  --luna-glass-border:  rgba(255, 255, 255, 0.08);
+  --luna-glass-blur:    blur(20px) saturate(150%);
+
+  /* ── Motion ─────────────────────────────────────────────────────────────── */
+
+  --luna-ease-standard:   cubic-bezier(0.4, 0.0, 0.2, 1);
+  --luna-ease-decelerate: cubic-bezier(0.0, 0.0, 0.2, 1);
+  --luna-ease-accelerate: cubic-bezier(0.4, 0.0, 1, 1);
+  --luna-ease-spring:     cubic-bezier(0.34, 1.56, 0.64, 1);
+  --luna-ease-spring-soft: cubic-bezier(0.22, 1.2, 0.36, 1);
+  --luna-ease-smooth:     cubic-bezier(0.16, 1, 0.3, 1);
+  --luna-ease-bounce:     cubic-bezier(0.68, -0.55, 0.27, 1.55);
+
+  --luna-duration-fast: 150ms;
+  --luna-duration-base: 220ms;
+  --luna-duration-slow: 380ms;
+  --luna-duration-page: 500ms;
+
+  /* ── Layout ─────────────────────────────────────────────────────────────── */
+
+  --luna-titlebar-height: 44px;
+  --luna-sidebar-width:   240px;
+  --luna-sidebar-width-compact: 64px;
+  --luna-playerbar-height: 90px;
+  --luna-queue-width:     320px;
+}
+
+/* ─── Reduced Motion ─────────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --luna-duration-fast: 0ms;
+    --luna-duration-base: 0ms;
+    --luna-duration-slow: 0ms;
+  }
+}
+
+/* ─── Custom Scrollbars ──────────────────────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  transition: background 220ms;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* ─── Global Reset & Base ────────────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+  overflow: hidden;
+  background: var(--luna-bg-base);
+  color: var(--luna-text-primary);
+  font-family: var(--luna-font-body);
+  font-size: var(--luna-text-base-size);
+  line-height: var(--luna-text-base-lh);
+  letter-spacing: var(--luna-text-base-ls);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  user-select: none;
+}
+
+::selection {
+  background: var(--luna-accent);
+  color: #fff;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  outline: none;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--luna-accent);
+  outline-offset: 2px;
+  border-radius: var(--luna-radius-sm);
+}
+
+input {
+  font-family: inherit;
+  border: none;
+  background: none;
+  color: inherit;
+  outline: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+ul, ol {
+  list-style: none;
+}

@@ -1,0 +1,66 @@
+.error-boundary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  height: 100vh;
+  background: var(--luna-bg-base, #0d0d14);
+  color: var(--luna-text-primary, #e8e6f0);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.error-boundary__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  max-width: 400px;
+  padding: 48px 40px;
+  text-align: center;
+}
+
+.error-boundary__icon {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+  font-size: 28px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.error-boundary__title {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.error-boundary__message {
+  font-size: 14px;
+  color: var(--luna-text-secondary, #9992b0);
+  margin: 0;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.error-boundary__btn {
+  margin-top: 8px;
+  padding: 10px 28px;
+  border-radius: 8px;
+  border: none;
+  background: var(--luna-accent, #7B68EE);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.error-boundary__btn:hover {
+  opacity: 0.85;
+}

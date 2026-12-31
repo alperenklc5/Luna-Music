@@ -1,0 +1,70 @@
+appId: com.lunamusic.app
+productName: Luna Music
+copyright: Copyright © 2025 Luna Music
+
+directories:
+  buildResources: assets
+  output: release
+
+files:
+  - out/**/*
+  - "!**/{.eslintrc.js,.gitignore,.editorconfig}"
+  - "!**/*.map"
+  - "!**/node_modules/.cache/**"
+
+# ── Asar Packaging ──────────────────────────────────────────────────────────
+asar: true
+asarUnpack:
+  - "**/*.node"
+  - "**/better-sqlite3/**"
+  - "**/node_modules/better-sqlite3/**"
+
+# ── Code Signing (devre dışı — sertifika yoksa gerekli) ─────────────────────
+forceCodeSigning: false
+
+# ── Windows ─────────────────────────────────────────────────────────────────
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  icon: assets/icons/icon.ico
+  artifactName: "Luna-Music-Setup-${version}.${ext}"
+  requestedExecutionLevel: asInvoker
+
+# ── NSIS Installer ──────────────────────────────────────────────────────────
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  installerIcon: assets/icons/icon.ico
+  uninstallerIcon: assets/icons/icon.ico
+  installerHeaderIcon: assets/icons/icon.ico
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Luna Music
+  installerSidebar: null
+  license: null
+  perMachine: false
+  allowElevation: true
+  runAfterFinish: true
+  deleteAppDataOnUninstall: false
+
+# ── Portable ────────────────────────────────────────────────────────────────
+portable:
+  artifactName: "Luna-Music-Portable-${version}.${ext}"
+
+# ── Auto Updater (GitHub Releases) ──────────────────────────────────────────
+# publish config will be enabled when GitHub repo is set up:
+# publish:
+#   provider: github
+#   releaseType: draft
+
+# ── Extra Resources ─────────────────────────────────────────────────────────
+extraResources:
+  - from: assets/icons/tray.ico
+    to: icons/tray.ico
+  - from: assets/icons/tray.png
+    to: icons/tray.png

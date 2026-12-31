@@ -1,0 +1,414 @@
+/* ─── PlayerBar — Moonlit Design System ────────────────────────────────────
+ * Phase 5.1 refinement: glassmorphism, ambient bleed, white progress fill,
+ * accent on hover, track info hover underlines, fullscreen button.
+ * ──────────────────────────────────────────────────────────────────────────── */
+
+.player-bar {
+  position: relative;
+  height: var(--luna-playerbar-height);
+  min-height: var(--luna-playerbar-height);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  /* Glassmorphism — ambient gradient bleeds through */
+  background: rgba(20, 20, 28, 0.70);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  /* Near-invisible top edge — no hard boundary */
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  flex-shrink: 0;
+  z-index: 50;
+  overflow: hidden;
+}
+
+/* ── Ambient Glow ────────────────────────────────────────────────────────── */
+/* Extends the main content ambient gradient upward behind the player bar.  */
+/* The gradient bleeds through the translucent player bar background.       */
+
+.player-bar__glow {
+  position: absolute;
+  inset: -60px -80px;
+  filter: blur(60px);
+  opacity: 0.45;
+  pointer-events: none;
+  transition: background 1200ms var(--luna-ease-standard);
+  z-index: 0;
+}
+
+/* ── Left Column ─────────────────────────────────────────────────────────── */
+
+.player-bar__left {
+  display: flex;
+  align-items: center;
+  gap: var(--luna-space-3);
+  min-width: 300px;
+  padding-left: var(--luna-space-4);
+  z-index: 1;
+}
+
+/* Album art — 56x56, clickable (opens FS Now Playing) */
+.player-bar__album-art {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--luna-radius-md);
+  object-fit: cover;
+  flex-shrink: 0;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.30);
+  transition:
+    transform var(--luna-duration-base) var(--luna-ease-decelerate),
+    box-shadow var(--luna-duration-base) var(--luna-ease-standard);
+}
+
+.player-bar__album-art:hover {
+  transform: scale(1.03);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.50);
+}
+
+.player-bar__album-art:focus-visible {
+  outline: 2px solid var(--luna-accent);
+  outline-offset: 2px;
+}
+
+.player-bar__album-art-empty {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--luna-radius-md);
+  background: var(--luna-bg-surface);
+  flex-shrink: 0;
+}
+
+/* Track info — title and artist with hover underlines */
+.player-bar__track-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  max-width: 220px;
+}
+
+.player-bar__title {
+  font-size: var(--luna-text-md-size);
+  font-weight: 500;
+  color: var(--luna-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: var(--luna-text-md-lh);
+  cursor: pointer;
+  text-decoration: none;
+  transition: text-decoration-color var(--luna-duration-fast) var(--luna-ease-standard);
+}
+
+.player-bar__title:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--luna-text-secondary);
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+
+.player-bar__artist {
+  font-size: var(--luna-text-sm-size);
+  font-weight: 400;
+  color: var(--luna-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: var(--luna-text-sm-lh);
+  cursor: pointer;
+}
+
+.player-bar__artist:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--luna-text-tertiary);
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+
+/* Like button */
+.player-bar__like-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--luna-radius-full);
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.45);
+  flex-shrink: 0;
+  cursor: pointer;
+  transition:
+    color 200ms ease-out,
+    transform 100ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.player-bar__like-btn:hover {
+  color: rgba(255, 255, 255, 0.90);
+}
+
+.player-bar__like-btn--liked {
+  color: var(--luna-error);
+}
+
+.player-bar__like-btn--liked:hover {
+  color: var(--luna-error);
+}
+
+.player-bar__like-btn:active {
+  transform: scale(0.85);
+}
+
+/* ── Center Column ───────────────────────────────────────────────────────── */
+
+.player-bar__center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 720px;
+  margin: 0 auto;
+  gap: var(--luna-space-1);
+  z-index: 1;
+}
+
+.player-bar__controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.player-bar__ctrl-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--luna-radius-full);
+  color: rgba(255, 255, 255, 0.55);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition:
+    color 200ms ease-out,
+    transform 100ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.player-bar__ctrl-btn--small {
+  width: 32px;
+  height: 32px;
+}
+
+.player-bar__ctrl-btn:hover {
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.player-bar__ctrl-btn:active {
+  transform: scale(0.90);
+}
+
+.player-bar__ctrl-btn--active {
+  color: var(--luna-accent);
+}
+
+.player-bar__ctrl-btn--active:hover {
+  color: var(--luna-accent-hover);
+}
+
+/* Play/Pause button — Apple Music Classical: no circle, just large filled icon */
+.player-bar__play-btn {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--luna-radius-full);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.95);
+  transition:
+    transform 300ms var(--luna-ease-spring-soft),
+    color 200ms ease-out;
+}
+
+.player-bar__play-btn:hover {
+  color: var(--luna-accent);
+}
+
+.player-bar__play-btn:active {
+  transform: scale(0.93);
+}
+
+/* ── Progress Row ────────────────────────────────────────────────────────── */
+
+.player-bar__progress-row {
+  display: flex;
+  align-items: center;
+  gap: var(--luna-space-2);
+  width: 100%;
+}
+
+/* Time labels — JetBrains Mono 11px, tertiary by default */
+.player-bar__time {
+  font-family: var(--luna-font-mono);
+  font-size: var(--luna-text-xs-size);
+  color: var(--luna-text-tertiary);
+  width: 40px;
+  text-align: center;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+  transition: color var(--luna-duration-fast) var(--luna-ease-standard);
+}
+
+/* Time labels brighten when hovering the progress bar */
+.player-bar__progress-bar:hover ~ .player-bar__time,
+.player-bar__progress-bar--dragging ~ .player-bar__time,
+.player-bar__progress-row:hover .player-bar__time {
+  color: var(--luna-text-secondary);
+}
+
+.player-bar__progress-bar {
+  flex: 1;
+  height: 14px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+}
+
+.player-bar__progress-track {
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.10);
+  border-radius: var(--luna-radius-full);
+  position: relative;
+  transition: height var(--luna-duration-fast) var(--luna-ease-standard);
+}
+
+.player-bar__progress-bar:hover .player-bar__progress-track,
+.player-bar__progress-bar--dragging .player-bar__progress-track {
+  height: 6px;
+}
+
+/* Default fill: white (cleaner than accent — Cider approach) */
+.player-bar__progress-fill {
+  height: 100%;
+  background: var(--luna-text-primary);
+  border-radius: var(--luna-radius-full);
+  position: relative;
+  transition: background var(--luna-duration-fast) var(--luna-ease-standard);
+  box-shadow: 0 0 8px 2px rgba(255, 255, 255, 0.15);
+}
+
+.player-bar__progress-bar:hover .player-bar__progress-fill {
+  box-shadow: 0 0 8px 2px var(--luna-accent-glow);
+}
+
+/* On hover: fill switches to accent color */
+.player-bar__progress-bar:hover .player-bar__progress-fill,
+.player-bar__progress-bar--dragging .player-bar__progress-fill {
+  background: var(--luna-accent);
+}
+
+/* Seek handle — appears on hover */
+.player-bar__progress-handle {
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity var(--luna-duration-fast) var(--luna-ease-standard);
+}
+
+.player-bar__progress-bar:hover .player-bar__progress-handle,
+.player-bar__progress-bar--dragging .player-bar__progress-handle {
+  opacity: 1;
+}
+
+/* ── Right Column ────────────────────────────────────────────────────────── */
+
+.player-bar__right {
+  display: flex;
+  align-items: center;
+  gap: var(--luna-space-3);
+  min-width: 260px;
+  padding-right: var(--luna-space-4);
+  justify-content: flex-end;
+  z-index: 1;
+}
+
+.player-bar__volume-divider {
+  width: 1px;
+  height: 16px;
+  background: rgba(255, 255, 255, 0.08);
+  margin: 0 var(--luna-space-1);
+  flex-shrink: 0;
+}
+
+.player-bar__volume-bar {
+  width: 80px;
+  height: 14px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.player-bar__volume-track {
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.10);
+  border-radius: var(--luna-radius-full);
+  position: relative;
+}
+
+.player-bar__volume-fill {
+  height: 100%;
+  background: var(--luna-text-primary);
+  border-radius: var(--luna-radius-full);
+  transition: background var(--luna-duration-fast) var(--luna-ease-standard);
+}
+
+.player-bar__volume-bar:hover .player-bar__volume-fill,
+.player-bar__volume-bar--dragging .player-bar__volume-fill {
+  background: var(--luna-accent);
+}
+
+.player-bar__volume-handle {
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity var(--luna-duration-fast) var(--luna-ease-standard);
+}
+
+.player-bar__volume-bar:hover .player-bar__volume-handle,
+.player-bar__volume-bar--dragging .player-bar__volume-handle {
+  opacity: 1;
+}
+
+/* ── Album art breathing shadow — subtle pulse while playing ─────────── */
+
+@keyframes pb-art-breathe {
+  0%, 100% { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3); }
+  50%      { box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45); }
+}
+
+.luna-app--playing .player-bar__album-art {
+  animation: pb-art-breathe 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .luna-app--playing .player-bar__album-art {
+    animation: none;
+  }
+}
